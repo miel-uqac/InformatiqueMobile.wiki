@@ -2,7 +2,7 @@
 `MediaRecorder`, `permission`
 
 ### Exemple
-
+_AndroidManifest.xml_
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -15,7 +15,7 @@
 
 </manifest>
 ```
-
+_MainActivity.kt_
 ```kotlin
 class MainActivity : ComponentActivity() {
 
