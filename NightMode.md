@@ -1,4 +1,3 @@
-# Night Mode
 ### Mots clés
 `configuration`, `remember`, `rememberSaveable` 
 
