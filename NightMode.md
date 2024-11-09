@@ -2,6 +2,7 @@
 `configuration`, `remember`, `rememberSaveable` 
 
 ### Exemple
+_MainActivity.kt_
 ```kotlin
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
