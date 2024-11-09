@@ -1,11 +1,6 @@
 ### Mots clés
 `configuration`, `remember`, `rememberSaveable` 
 
-### Explication
-Lorsque le thème de l'application change, que ce soit via le paramètre système ou AppCompat, elle déclenche une modification de la configuration [uiMode](https://developer.android.com/reference/android/content/res/Configuration?hl=fr#uiMode). Cela signifie que les activités sont automatiquement recréées.
-
-Bien que `remember` vous aide à conserver l'état lors des recompositions, l'état n'est pas conservé en cas de modification de la configuration. Pour cela, vous devez utiliser `rememberSaveable`.
-
 ### Exemple
 ```kotlin
 class MainActivity : ComponentActivity() {
@@ -45,6 +40,11 @@ fun NightModeDetector() {
     }
 }
 ```
+
+### Explication
+Lorsque le thème de l'application change, que ce soit via le paramètre système ou AppCompat, elle déclenche une modification de la configuration [uiMode](https://developer.android.com/reference/android/content/res/Configuration?hl=fr#uiMode). Cela signifie que les activités sont automatiquement recréées.
+
+Bien que `remember` vous aide à conserver l'état lors des recompositions, l'état n'est pas conservé en cas de modification de la configuration. Pour cela, vous devez utiliser `rememberSaveable`.
 
 ### Documentation
 * https://developer.android.com/develop/ui/views/theming/darktheme
