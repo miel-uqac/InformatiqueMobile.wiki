@@ -2,9 +2,11 @@
 TODO
 
 ### Exemple
-_build.gradle.kts (Module :app)_
+_build.gradle.kts (Module)_
 ```kotlin
 dependencies {
+    // ...
+
     implementation("androidx.datastore:datastore-preferences:1.1.1")
 }
 ```
