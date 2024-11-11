@@ -36,38 +36,6 @@ class MainActivity : ComponentActivity() {
 fun MicrophoneAmplitudeApp() {
     var amplitude by remember { mutableIntStateOf(0) }
     var isMonitoring by remember { mutableStateOf(false) }
-    var mediaRecorder: MediaRecorder? by remember { mutableStateOf(null) }
-
-    DisposableEffect(isMonitoring) {
-        if (isMonitoring) {
-            val outputFile = File.createTempFile("temp_record", ".3gp").absolutePath
-
-            mediaRecorder = MediaRecorder().apply {
-                setAudioSource(MediaRecorder.AudioSource.MIC)
-                setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP)
-                setOutputFile(outputFile)
-                setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB)
-                prepare()
-                start()
-            }
-
-            val job = CoroutineScope(Dispatchers.IO).launch {
-                while (isMonitoring) {
-                    amplitude = mediaRecorder?.maxAmplitude ?: 0
-                    delay(100) // Update every 100 ms
-                }
-            }
-
-            onDispose {
-                job.cancel()
-                mediaRecorder?.stop()
-                mediaRecorder?.release()
-                mediaRecorder = null
-            }
-        }
-
-        onDispose { }
-    }
 
     Column(
         modifier = Modifier
@@ -77,7 +45,38 @@ fun MicrophoneAmplitudeApp() {
     ) {
         Text(text = "Amplitude: $amplitude", style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(16.dp))
-        Button(onClick = { isMonitoring = !isMonitoring }) {
+
+        Button(
+            onClick = {
+                if (isMonitoring) {
+                    isMonitoring = false
+                } else {
+                    isMonitoring = true
+                    val outputFile = File.createTempFile("temp_record", ".3gp").absolutePath
+
+                    val mediaRecorder = MediaRecorder().apply {
+                        setAudioSource(MediaRecorder.AudioSource.MIC)
+                        setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP)
+                        setOutputFile(outputFile)
+                        setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB)
+                        prepare()
+                        start()
+                    }
+
+                    CoroutineScope(Dispatchers.IO).launch {
+                        try {
+                            while (isMonitoring) {
+                                amplitude = mediaRecorder.maxAmplitude
+                                delay(100) // Update every 100 ms
+                            }
+                        } finally {
+                            mediaRecorder.stop()
+                            mediaRecorder.release()
+                        }
+                    }
+                }
+            }
+        ) {
             Text(if (isMonitoring) "Stop Monitoring" else "Start Monitoring")
         }
     }
