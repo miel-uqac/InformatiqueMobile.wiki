@@ -84,7 +84,8 @@ fun MicrophoneAmplitudeApp() {
 ```
 
 ### Explication
-TODO
+Le microphone est activé via `MediaRecorder`, qui enregistre le son dans un fichier temporaire (`outputFile`). Une coroutine est ensuite lancée pour surveiller en arrière-plan l’amplitude sonore (`mediaRecorder.maxAmplitude`), mise à jour à des intervalles réguliers de 100 ms.
 
 ### Documentation
 * https://developer.android.com/media/platform/mediarecorder
+* https://developer.android.com/kotlin/coroutines
