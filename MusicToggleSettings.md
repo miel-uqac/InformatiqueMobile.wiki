@@ -1,0 +1,87 @@
+### Mots clés
+TODO
+
+### Exemple
+_build.gradle.kts (Module)_
+```kotlin
+implementation("androidx.datastore:datastore-preferences:1.1.1")
+```
+
+_MainActivity.kt_
+```kotlin
+val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val mediaPlayer = MediaPlayer.create(this, R.raw.tell_me_the_truth)
+
+        setContent {
+            MyMusicToggleApplicationTheme {
+                val scope = rememberCoroutineScope()
+
+                var isPlaying by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    isPlaying = runBlocking { getMusicToggleState() }
+                }
+
+                MusicToggleUI(
+                    isPlaying = isPlaying,
+                    onToggleChange = { isOn ->
+                        isPlaying = isOn
+                        if (isOn) {
+                            mediaPlayer.start()
+                        } else {
+                            mediaPlayer.pause()
+                        }
+                        scope.launch {
+                            saveMusicToggleState(isOn)
+                        }
+                    }
+                )
+            }
+        }
+    }
+
+    private suspend fun getMusicToggleState(): Boolean {
+        val toggleKey = booleanPreferencesKey("music_toggle")
+        val preferences = dataStore.data.first()
+        return preferences[toggleKey] ?: false
+    }
+
+    private suspend fun saveMusicToggleState(isOn: Boolean) {
+        val toggleKey = booleanPreferencesKey("music_toggle")
+        dataStore.edit { preferences ->
+            preferences[toggleKey] = isOn
+        }
+    }
+}
+
+@Composable
+fun MusicToggleUI(
+    isPlaying: Boolean,
+    onToggleChange: (Boolean) -> Unit
+) {
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(text = if (isPlaying) "Music is Playing" else "Music is Paused")
+            Spacer(modifier = Modifier.height(16.dp))
+            Switch(
+                checked = isPlaying,
+                onCheckedChange = { onToggleChange(it) }
+            )
+        }
+    }
+}
+```
+
+### Explication
+TODO
+
+### Documentation
+TODO
