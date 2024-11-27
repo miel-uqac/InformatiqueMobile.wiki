@@ -4,18 +4,9 @@ TODO
 ### Exemple
 _AndroidManifest.xml_
 ```xml
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-
-    <application>
-        ...
-    </application>
-
-</manifest>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
+
 _MainActivity.kt_
 ```kotlin
 class MainActivity : ComponentActivity() {
