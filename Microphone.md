@@ -4,17 +4,9 @@
 ### Exemple
 _AndroidManifest.xml_
 ```xml
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-
-    <application>
-        ...
-    </application>
-
-</manifest>
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
 ```
+
 _MainActivity.kt_
 ```kotlin
 class MainActivity : ComponentActivity() {
