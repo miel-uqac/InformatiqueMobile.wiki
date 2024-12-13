@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`SensorEventListener`, `onSensorChanged`, `TYPE_LIGHT`
 
 ### Exemple
 _MainActivity.kt_
@@ -70,7 +70,7 @@ fun LightSensorScreen(lightLevel: Float) {
 ```
 
 ### Explication
-TODO
+L'application affiche en temps réel les données du capteur de lumière ambiante (`Sensor.TYPE_LIGHT`). Elle utilise un `SensorManager` pour accéder au capteur et met à jour une valeur mutable (`mutableStateOf`) chaque fois qu'un événement est détecté. La fonction composable `LightSensorScreen` affiche ces données sous forme de texte, et les méthodes `onResume` et `onPause` assurent une gestion efficace du capteur en enregistrant et désenregistrant l'écouteur selon le cycle de vie de l'activité.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview
