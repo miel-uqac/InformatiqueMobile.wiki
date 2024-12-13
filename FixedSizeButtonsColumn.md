@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`LazyVerticalGrid`, `GridCells.Fixed`, `Modifier.widthIn`
 
 ### Exemple
 _MainActivity.kt_
@@ -59,7 +59,7 @@ fun PhonePreview() {
 ```
 
 ### Explication
-TODO
+Ce code centre un LazyVerticalGrid avec deux colonnes dans une Box grâce au modificateur `fillMaxSize` et `contentAlignment`. Les boutons ont des dimensions fixes (`width` et `height`) pour garantir une taille uniforme, et le modificateur `widthIn` limite la largeur maximale de la grille à 320 dp, empêchant son étirement sur les grands écrans comme les tablettes.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/ui/compose/lists
