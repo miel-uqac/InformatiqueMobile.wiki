@@ -1,6 +1,3 @@
-### Mots clés
-TODO
-
 ### Exemple
 _MainActivity.kt_
 ```kotlin
@@ -70,7 +67,9 @@ fun CustomTheme(content: @Composable () -> Unit) {
 }
 ```
 ### Explication
-TODO
+* _CustomTheme.kt_ : Définit un thème personnalisé avec des couleurs différentes.
+* _MainActivity.kt_ : L'écran principal utilise `MyApplicationTheme` pour l'ensemble de l'application, mais bascule vers le `CustomTheme` pour le composable `DifferentThemeComposable`.
 
-### Documentation
-TODO
+### Documentation et Exercice(s)
+* https://developer.android.com/develop/ui/compose/designsystems
+* https://developer.android.com/codelabs/basic-android-kotlin-compose-material-theming
