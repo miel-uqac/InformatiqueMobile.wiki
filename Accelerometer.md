@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`SensorEventListener`, `onSensorChanged`
 
 ### Exemple
 _MainActivity.kt_
@@ -72,7 +72,7 @@ fun AccelerometerValuesDisplay(xValue: Float, yValue: Float, zValue: Float) {
 ```
 
 ### Explication
-TODO
+La gestion de l'accéléromètre se fait à travers la classe `SensorManager` et l'implémentation de l'interface `SensorEventListener`. Les valeurs des axes X, Y et Z sont mises à jour en temps réel grâce à des états réactifs (`mutableFloatStateOf`), ce qui déclenche automatiquement la recomposition de l'interface lorsque les valeurs changent. De plus, le cycle de vie est respecté en enregistrant le capteur dans `onResume` et en le désenregistrant dans `onPause`, garantissant une gestion efficace des ressources.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
