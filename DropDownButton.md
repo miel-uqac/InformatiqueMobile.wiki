@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`DropdownMenu`, `DropdownMenuItem`
 
 ### Exemple
 ```kotlin
@@ -69,7 +69,7 @@ fun SelectedItemText(selectedItem: String) {
 ```
 
 ### Explication
-TODO
+Ce code divise l'interface en trois composables (pour une structure clair et modulaire) : `MainScreen` gère l'état global et organise les autres composables, `DropDownMenu` affiche le bouton et le menu déroulant en acceptant une fonction de rappel pour sélectionner un élément, et `SelectedItemText` affiche le texte de l'élément sélectionné.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/ui/compose/components/menu
