@@ -1,5 +1,5 @@
 ### Mots clés
-`SensorEventListener`, `onSensorChanged`
+`SensorEventListener`, `onSensorChanged`, `TYPE_ACCELEROMETER`
 
 ### Exemple
 _MainActivity.kt_
