@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`Animatable`, `animateTo`, `Random`
 
 ### Exemple
 _MainActivity.kt_
@@ -68,7 +68,7 @@ fun SmoothMovingSquare(duration: Long, squareSize: Int) {
 ```
 
 ### Explication
-TODO
+Ce code crée un carré rouge qui se déplace aléatoirement. La position du carré est animée grâce à `Animatable` et la fonction `animateTo`, qui permet d’interpoler de façon fluide entre deux positions cibles sur des durées définies avec `tween`. Les nouvelles positions cibles sont générées aléatoirement avec `Random`, en tenant compte des dimensions du parent, récupérées dynamiquement à l’aide de `onGloballyPositioned`, pour garantir que les mouvements du carré s’adaptent à la taille de l’écran ou du conteneur. Une boucle infinie dans `LaunchedEffect` génère ces positions aléatoires tout en respectant un délai entre les animations, assurant un déplacement continu et harmonieux. La taille et la position du carré sont ajustées pour éviter qu'il ne sorte des limites visibles.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/ui/compose/animation/quick-guide
