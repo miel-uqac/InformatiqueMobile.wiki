@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`Switch`, `MediaPlayer`, `Datastore`
 
 ### Exemple
 _build.gradle.kts (Module)_
@@ -81,7 +81,9 @@ fun MusicToggleUI(
 ```
 
 ### Explication
-TODO
+Cette application illustre l'utilisation de Datastore pour la gestion persistante de l'état. Le délégué `preferencesDataStore` configure Datastore, où la fonction `getMusicToggleState()` lit l'état enregistré et `saveMusicToggleState()` le met à jour. La fonction `MusicToggleUI` offre un interrupteur pour activer ou désactiver la lecture musicale, tandis que le `MediaPlayer` d'Android gère l'audio (lecture d'un fichier audio dans le dossier `res/raw`). 
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/ui/compose/components/switch
+* https://developer.android.com/media/platform/mediaplayer
+* https://developer.android.com/topic/libraries/architecture/datastore
