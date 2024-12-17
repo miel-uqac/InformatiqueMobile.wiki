@@ -1,5 +1,5 @@
 ### Mots clés
-`SensorEventListener`, `onSensorChanged`, `TYPE_LIGHT`
+`SensorManager`, `SensorEventListener`, `onSensorChanged`, `TYPE_LIGHT`
 
 ### Exemple
 _MainActivity.kt_
