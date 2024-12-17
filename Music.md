@@ -68,7 +68,7 @@ fun MusicPlayerUI(isPlaying: Boolean, onPlayPauseToggle: () -> Unit) {
 ```
 
 ### Explication
-Cette application créée une interface simple permettant de contrôler la lecture d'une musique. Un bouton permet de lancer ou de mettre en pause la musique, et l'état actuel (lecture ou pause) est affiché à l'écran. Lorsque l'application passe en arrière-plan, la musique est automatiquement mise en pause et reprend là où elle s'était arrêtée lorsque l'application revient au premier plan. Le lecteur audio est géré grâce à `MediaPlayer`, et l'état de lecture est synchronisé avec le cycle de vie de l'application.
+Cette application est composée d’une interface simple permettant de contrôler la lecture d'une musique. Un bouton permet de lancer ou de mettre en pause la musique, et l'état actuel (lecture ou pause) est affiché à l'écran. Lorsque l'application passe en arrière-plan, la musique est automatiquement mise en pause et reprend là où elle s'était arrêtée lorsque l'application revient au premier plan. Le lecteur audio est géré grâce à `MediaPlayer`, et l'état de lecture est synchronisé avec le cycle de vie de l'application.
 
 ### Documentation
 * https://developer.android.com/media/platform/mediaplayer
