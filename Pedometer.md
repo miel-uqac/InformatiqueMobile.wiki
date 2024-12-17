@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`SensorManager`, `SensorEventListener`, `onSensorChanged`, `TYPE_STEP_DETECTOR`, `LaunchedEffect`
 
 ### Exemple
 _AndroidManifest.xml_
@@ -91,7 +91,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 ```
 
 ### Explication
-TODO
+Ce code implémente une application de podomètre. `SensorManager` configure un capteur de pas (`Sensor.TYPE_STEP_DETECTOR`), écoute les événements de détection de pas et incrémente une variable `mutableIntStateOf` pour suivre le nombre de pas. Les permissions pour la reconnaissance d'activité sont demandées dynamiquement à partir d'Android 10 (API 29). L'écouteur de capteur est enregistré lorsque l'application reprend et désenregistré lorsqu'elle est mise en pause pour optimiser l'utilisation des ressources.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion
+* https://developer.android.com/develop/ui/compose/side-effects
