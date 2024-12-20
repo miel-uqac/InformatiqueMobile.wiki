@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`AwaitPointerEvent`
 
 ### Exemple
 _MainActivity.kt_
@@ -48,7 +48,7 @@ fun FingerTouchDisplay() {
 ```
 
 ### Explication
-TODO
+Le code détecte les touches tactiles sur l'écran en utilisant la fonction `pointerInput` pour écouter les événements tactiles dans un bloc `awaitPointerEventScope`. À chaque événement, il filtre les touches actives (`it.pressed`) et met à jour le nombre de doigts (`fingerCount.intValue`) et leurs positions (`fingerPositions.value`) en fonction des changements détectés. Les positions des doigts sont extraites de `event.changes`, qui contient des informations sur chaque touche individuelle, et sont affichées en temps réel dans l'interface via des éléments `Text`.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/ui/compose/touch-input/pointer-input
