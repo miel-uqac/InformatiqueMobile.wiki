@@ -1,6 +1,3 @@
-### Mots clés
-TODO
-
 ### Exemple
 _build.gradle.kts (Project)_
 ```kotlin
@@ -131,7 +128,7 @@ class MainActivity : ComponentActivity() {
 ```
 
 ### Explication
-TODO
+L'application définit un schéma `UserPreferences` dans un fichier `.proto`, ce qui génère une classe de données fortement typée pour gérer les préférences structurées. Deux champs sont implémentés : un booléen (`isDarkMode`) pour la sélection du thème et un entier (`fontSize`) pour la taille du texte personnalisée par l'utilisateur. L'application utilise un `UserPreferencesSerializer` pour définir les valeurs par défaut de la structure de données et la logique d'analyse (parsing). Dans l'interface Compose, un `LaunchedEffect` observe les changements dans le DataStore, garantissant que l'interface reste réactive aux mises à jour. Les interactions utilisateur (appuis de boutons) déclenchent des appels `updateData` pour sauvegarder les modifications dans le Proto DataStore.
 
 ### Documentation
-TODO
+* https://developer.android.com/topic/libraries/architecture/datastore
