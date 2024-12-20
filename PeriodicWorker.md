@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`WorkManager`, `PeriodicWorkRequest`, `doWork`, `DataStore`
 
 ### Exemple
 _build.gradle.kts (Module)_
@@ -78,7 +78,8 @@ class SyncWorker(appContext: Context, workerParams: WorkerParameters) :
 ```
 
 ### Explication
-TODO
+Cet exemple utilise `WorkManager` pour planifier et gérer une tâche en arrière-plan périodique qui s'exécute de manière fiable, même si l'application est fermée ou que l'appareil redémarre. La méthode `schedulePeriodicSync` configure une `PeriodicWorkRequest` à l'aide de `PeriodicWorkRequestBuilder`, qui spécifie la tâche (`SyncWorker`) à exécuter toutes les 15 minutes. La fonction `enqueueUniquePeriodicWork` garantit qu'une seule instance de la tâche périodique s'exécute, en maintenant la cohérence grâce à la politique `KEEP`, qui empêche une planification en double. Dans `SyncWorker`, la méthode `doWork` réalise la tâche, comme synchroniser des données ou mettre à jour un compteur, et signale l'achèvement avec `Result.success()`.
 
 ### Documentation
-TODO
+* https://developer.android.com/develop/background-work/background-tasks/persistent
+* https://developer.android.com/topic/libraries/architecture/datastore
