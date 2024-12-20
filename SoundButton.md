@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`MediaPlayer`, `onClick`
 
 ### Exemple
 _MainActivity.kt_
@@ -32,7 +32,7 @@ fun SoundButton(text: String, soundResourceId: Int) {
 ```
 
 ### Explication
-TODO
+Cette application affiche deux boutons d'un même composant, mais chacun joue un son différent lorsqu'il est cliqué. Les fichiers (ressources) audio sont placés dans le dossier `res/raw`. Le bouton utilise `MediaPlayer` pour lire le son associé lors de l'interaction (`onClick`).
 
 ### Documentation
-TODO
+* https://developer.android.com/media/platform/mediaplayer
