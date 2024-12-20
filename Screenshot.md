@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`MediaStore`, `ContentObserver`, `LaunchedEffect`
 
 ### Exemple
 _AndroidManifest.xml_
@@ -58,6 +58,9 @@ fun ScreenshotDetectionApp() {
 ```
 
 ### Explication
-TODO
+Cette application détecte les captures d'écran en utilisant un `ContentObserver` qui surveille les changements dans la base de données des images (`MediaStore.Images.Media.EXTERNAL_CONTENT_URI`). Lorsqu'une image est ajoutée (par exemple, lors d'une capture d'écran), la méthode `onChange` est déclenchée, mettant à jour une variable `isScreenshotTaken` à `true`. L'application demande d'abord la permission de lire le stockage externe (dans le `LaunchedEffect`), puis affiche un message en fonction de l'état de cette variable, indiquant si une capture d'écran a été prise ou non.
+
 ### Documentation
-TODO
+* https://developer.android.com/training/data-storage/shared/media
+* https://developer.android.com/reference/android/database/ContentObserver
+* https://developer.android.com/develop/ui/compose/side-effects
