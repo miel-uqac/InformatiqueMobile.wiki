@@ -1,6 +1,3 @@
-### Mots clés
-TODO
-
 ### Exemple
 _build.gradle.kts (Module)_
 ```kotlin
@@ -63,7 +60,7 @@ fun DataStoreApp() {
 ```
 
 ### Explication
-TODO
+Ce code illustre l'utilisation de **Preference DataStore**, une clé de préférence `username` est définie avec `stringPreferencesKey`, et l'écriture des données est effectuée de manière asynchrone à l'aide de `scope.launch` pour exécuter une coroutine qui appelle `dataStore.edit`. La lecture des données est également asynchrone et réactive grâce à un flux observé via `collectAsState`, permettant une mise à jour automatique de l'interface utilisateur en cas de changement.
 
 ### Documentation
-TODO
+* https://developer.android.com/topic/libraries/architecture/datastore
