@@ -1,5 +1,5 @@
 ### Mots clés
-TODO
+`Vibrator`, `HapticFeedback`
 
 ### Exemple
 _AndroidManifest.xml_
@@ -79,7 +79,7 @@ fun vibratePattern(vibrator: Vibrator, pattern: LongArray) {
 ```
 
 ### Explication
-TODO
+Cet exemple montre comment utiliser l'API `Vibrator` sur Android pour déclencher des vibrations. La fonction `vibrateDevice` gère à la fois les vibrations simples (en utilisant une durée spécifiée) et les vibrations personnalisées avec un modèle (en utilisant un tableau d'intervalles de temps). L'instance de `Vibrator` est initialisée dans la fonction et les vibrations sont déclenchées en fonction des paramètres fournis. De plus, `hapticFeedback.performHapticFeedback` est utilisé pour déclencher des rétroactions haptiques brèves et prédéfinies lors des interactions avec l'interface, comme les appuis sur les boutons.
 
 ### Documentation
-TODO
+* https://developer.android.com/reference/android/os/Vibrator
