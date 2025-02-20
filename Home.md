@@ -18,7 +18,7 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 * [Microphone](https://github.com/miel-uqac/InformatiqueMobile/wiki/Microphone)
 * [Music](https://github.com/miel-uqac/InformatiqueMobile/wiki/Music)
 * [Pedometer](https://github.com/miel-uqac/InformatiqueMobile/wiki/Pedometer)
-* [TakePicture](https://github.com/miel-uqac/InformatiqueMobile/wiki/TakePicture)
+* [TakePicture](https://github.com/miel-uqac/InformatiqueMobile/wiki/TakePicture) (NEW!)
 * [Vibrate](https://github.com/miel-uqac/InformatiqueMobile/wiki/Vibrate)
 
 ## Sauvegardes et traitements en arrière-plan
