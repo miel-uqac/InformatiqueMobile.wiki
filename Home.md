@@ -5,28 +5,28 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 **Pour demander un nouveau guide, signaler un problème ou proposer une amélioration, veuillez communiquer directement avec la personne enseignante.**
 
 ## Interfaces et styles
-* [DifferentTheme](https://github.com/miel-uqac/InformatiqueMobile/wiki/DifferentTheme)
-* [DropDownButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/DropDownButton)
-* [FixedSizeButtonsColumn](https://github.com/miel-uqac/InformatiqueMobile/wiki/FixedSizeButtonsColumn)
-* [MovingSquare](https://github.com/miel-uqac/InformatiqueMobile/wiki/MovingSquare)
-* [NightMode](https://github.com/miel-uqac/InformatiqueMobile/wiki/NightMode)
-* [TouchPointer](https://github.com/miel-uqac/InformatiqueMobile/wiki/TouchPointer)
+1. [DifferentTheme](https://github.com/miel-uqac/InformatiqueMobile/wiki/DifferentTheme)
+1. [DropDownButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/DropDownButton)
+1. [FixedSizeButtonsColumn](https://github.com/miel-uqac/InformatiqueMobile/wiki/FixedSizeButtonsColumn)
+1. [MovingSquare](https://github.com/miel-uqac/InformatiqueMobile/wiki/MovingSquare)
+1. [NightMode](https://github.com/miel-uqac/InformatiqueMobile/wiki/NightMode)
+1. [TouchPointer](https://github.com/miel-uqac/InformatiqueMobile/wiki/TouchPointer)
 
 ## Capteurs et actuateurs
-* [Accelerometer](https://github.com/miel-uqac/InformatiqueMobile/wiki/Accelerometer)
-* [LightSensor](https://github.com/miel-uqac/InformatiqueMobile/wiki/LightSensor)
-* [Microphone](https://github.com/miel-uqac/InformatiqueMobile/wiki/Microphone)
-* [Music](https://github.com/miel-uqac/InformatiqueMobile/wiki/Music)
-* [Pedometer](https://github.com/miel-uqac/InformatiqueMobile/wiki/Pedometer)
-* [TakePicture](https://github.com/miel-uqac/InformatiqueMobile/wiki/TakePicture) (NEW!)
-* [Vibrate](https://github.com/miel-uqac/InformatiqueMobile/wiki/Vibrate)
+1. [Accelerometer](https://github.com/miel-uqac/InformatiqueMobile/wiki/Accelerometer)
+1. [LightSensor](https://github.com/miel-uqac/InformatiqueMobile/wiki/LightSensor)
+1. [Microphone](https://github.com/miel-uqac/InformatiqueMobile/wiki/Microphone)
+1. [Music](https://github.com/miel-uqac/InformatiqueMobile/wiki/Music)
+1. [Pedometer](https://github.com/miel-uqac/InformatiqueMobile/wiki/Pedometer)
+1. [TakePicture](https://github.com/miel-uqac/InformatiqueMobile/wiki/TakePicture) (NEW!)
+1. [Vibrate](https://github.com/miel-uqac/InformatiqueMobile/wiki/Vibrate)
 
 ## Sauvegardes et traitements en arrière-plan
-* [PeriodicWorker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PeriodicWorker)
-* [PreferencesDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/PreferencesDataStore)
-* [ProtoDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/ProtoDataStore)
-* [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
+1. [PeriodicWorker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PeriodicWorker)
+1. [PreferencesDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/PreferencesDataStore)
+1. [ProtoDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/ProtoDataStore)
+1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
 
 ## Divers
-* [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
-* [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
+1. [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
+1. [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
