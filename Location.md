@@ -2,6 +2,11 @@
 `Service`, `Foreground`
 
 ### Exemple
+_build.gradle.kts (Module)_
+```kotlin
+implementation("androidx.datastore:datastore-preferences:1.1.4")
+```
+
 _AndroidManifest.xml_
 ```xml
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -17,6 +22,7 @@ _AndroidManifest.xml_
         android:exported="false" />
 </application>
 ```
+
 _MainActivity.kt_
 ```kotlin
 val Context.dataStore by preferencesDataStore(name = "location_prefs")
@@ -143,7 +149,7 @@ class LocationService : LifecycleService() {
 ```
 
 ### Explication
-...
+Ce programme utilise un service au premier plan (Foreground) pour suivre en temps réel la position géographique de l'appareil grâce aux API de localisation de Google. Le service recueille régulièrement la latitude et la longitude et les enregistre dans une `Preference DataStore`. L'application affiche ensuite ces informations en temps réel puis inclut également des mécanismes pour (1) demander les autorisations nécessaires à la personne utilisatrice et (2) démarrer/arrêter le service de localisation.
 
 ### Documentation
-...
+* https://developer.android.com/develop/sensors-and-location/location
