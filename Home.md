@@ -28,5 +28,6 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
 
 ## Divers
+1. [Location](https://github.com/miel-uqac/InformatiqueMobile/wiki/Location) (NEW!)
 1. [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
 1. [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
