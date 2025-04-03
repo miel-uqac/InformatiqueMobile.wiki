@@ -2,6 +2,22 @@
 `Service`, `Foreground`
 
 ### Exemple
+_AndroidManifest.xml_
+```xml
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+<application>
+    ...
+    <service
+        android:name=".LocationService"
+        android:foregroundServiceType="location"
+        android:exported="false" />
+</application>
+```
+_MainActivity.kt_
 ```kotlin
 val Context.dataStore by preferencesDataStore(name = "location_prefs")
 
