@@ -1,0 +1,133 @@
+### Mots clés
+`Service`, `Foreground`
+
+### Exemple
+```kotlin
+val Context.dataStore by preferencesDataStore(name = "location_prefs")
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+                LocationScreen(this)
+        }
+    }
+}
+
+@Composable
+fun LocationScreen(context: Context) {
+    val serviceIntent = remember { Intent(context, LocationService::class.java) }
+    var isServiceRunning by remember { mutableStateOf(false) }
+
+    val latitudeFlow = context.dataStore.data.map { prefs ->
+        prefs[doublePreferencesKey("latitude")] ?: 0.0
+    }
+    val longitudeFlow = context.dataStore.data.map { prefs ->
+        prefs[doublePreferencesKey("longitude")] ?: 0.0
+    }
+
+    val latitude by latitudeFlow.collectAsState(initial = 0.0)
+    val longitude by longitudeFlow.collectAsState(initial = 0.0)
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+        onResult = { granted ->
+            if (granted) {
+                context.startService(serviceIntent)
+                isServiceRunning = true
+            }
+        }
+    )
+
+    Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        Text("Latitude: $latitude", style = MaterialTheme.typography.bodyLarge)
+        Text("Longitude: $longitude", style = MaterialTheme.typography.bodyLarge)
+
+        Button(onClick = {
+            if (ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                context.startService(serviceIntent)
+                isServiceRunning = true
+            } else {
+                permissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+            }
+        }) {
+            Text("Start Location Service")
+        }
+
+        Button(onClick = {
+            context.stopService(serviceIntent)
+            isServiceRunning = false
+        }, enabled = isServiceRunning) {
+            Text("Stop Location Service")
+        }
+    }
+}
+
+class LocationService : LifecycleService() {
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
+    private lateinit var locationRequest: LocationRequest
+    private val locationCallback = object : LocationCallback() {
+        override fun onLocationResult(locationResult: LocationResult) {
+            locationResult.locations.lastOrNull()?.let { location ->
+                Log.d("LocationService", "Lat: ${location.latitude} }, Lng: ${location.longitude}")
+                saveLocation(location.latitude, location.longitude)
+            }
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+        locationRequest = LocationRequest.Builder(500).setPriority(Priority.PRIORITY_HIGH_ACCURACY).build()
+        startForeground(1, createNotification())
+        requestLocationUpdates()
+    }
+
+    private fun requestLocationUpdates() {
+        if (ActivityCompat.checkSelfPermission(this, android.Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            fusedLocationClient.requestLocationUpdates(locationRequest, locationCallback, mainLooper)
+        }
+    }
+
+    private fun createNotification(): Notification {
+        val channelId = "location_channel"
+        val notificationManager = getSystemService(NotificationManager::class.java)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(channelId,"Location Service", NotificationManager.IMPORTANCE_LOW)
+            notificationManager.createNotificationChannel(channel)
+
+            return Notification.Builder(this, channelId)
+                .setContentTitle("Tracking Location")
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .build()
+        } else {
+            return Notification.Builder(this)
+                .setContentTitle("Tracking Location")
+                .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+                .build()
+        }
+    }
+
+    private fun saveLocation(lat: Double, lng: Double) {
+        runBlocking {
+            applicationContext.dataStore.edit { prefs ->
+                prefs[doublePreferencesKey("latitude")] = lat
+                prefs[doublePreferencesKey("longitude")] = lng
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        fusedLocationClient.removeLocationUpdates(locationCallback)
+    }
+}
+```
+
+### Explication
+...
+
+### Documentation
+...
