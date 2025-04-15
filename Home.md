@@ -23,6 +23,7 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 
 ## Sauvegardes et traitements en arrière-plan
 1. [PeriodicWorker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PeriodicWorker)
+1. [PhotoPicker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PhotoPicker) (NEW!)
 1. [PreferencesDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/PreferencesDataStore)
 1. [ProtoDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/ProtoDataStore)
 1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
