@@ -18,17 +18,17 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 1. [Microphone](https://github.com/miel-uqac/InformatiqueMobile/wiki/Microphone)
 1. [Music](https://github.com/miel-uqac/InformatiqueMobile/wiki/Music)
 1. [Pedometer](https://github.com/miel-uqac/InformatiqueMobile/wiki/Pedometer)
-1. [TakePicture](https://github.com/miel-uqac/InformatiqueMobile/wiki/TakePicture) (NEW!)
+1. [TakePicture](https://github.com/miel-uqac/InformatiqueMobile/wiki/TakePicture)
 1. [Vibrate](https://github.com/miel-uqac/InformatiqueMobile/wiki/Vibrate)
 
 ## Sauvegardes et traitements en arrière-plan
 1. [PeriodicWorker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PeriodicWorker)
-1. [PhotoPicker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PhotoPicker) (NEW!)
+1. [PhotoPicker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PhotoPicker)
 1. [PreferencesDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/PreferencesDataStore)
 1. [ProtoDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/ProtoDataStore)
 1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
 
 ## Divers
-1. [Location](https://github.com/miel-uqac/InformatiqueMobile/wiki/Location) (NEW!)
+1. [Location](https://github.com/miel-uqac/InformatiqueMobile/wiki/Location)
 1. [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
 1. [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
