@@ -79,7 +79,8 @@ fun CatScreen(vm: CatViewModel) {
 
 
 ### Explication
-À venir.
+D’abord une classe `CatFact` est défini pour représenter les données reçues de l’API, puis une interface `CatApi` décrit l’appel HTTP que **Retrofit** doit effectuer. L’objet `ApiClient` configure Retrofit avec l’URL de base et le convertisseur JSON, créant ainsi une instance de l’API. Le `CatViewModel` utilise `viewModelScope` et des coroutines pour appeler Retrofit de façon asynchrone et stocker le résultat dans un `mutableStateOf`, ce qui permet à l’interface Compose de se mettre à jour automatiquement. Dans `MainActivity`, on crée le **ViewModel** et on charge une première donnée dès l’ouverture de l’application. Enfin, la fonction `CatScreen` affiche un bouton pour récupérer un nouveau fait (_fact_) et montre soit un message de chargement, soit la phrase retournée par l’API.
+
 
 ### Documentation
 * https://github.com/square/retrofit
