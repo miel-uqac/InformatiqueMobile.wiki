@@ -75,3 +75,12 @@ fun CatScreen(vm: CatViewModel) {
     }
 }
 ```
+**Ici, tout le code est réuni dans MainActivity pour faciliter l’apprentissage, mais il est fortement recommandé de le répartir dans plusieurs fichiers distincts.**
+
+
+### Explication
+À venir.
+
+### Documentation
+* https://github.com/square/retrofit
+* https://catfact.ninja
