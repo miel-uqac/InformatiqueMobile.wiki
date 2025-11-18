@@ -88,7 +88,8 @@ fun NotesApp(dao: NoteDao) {
 ```
 
 ### Explication
-À venir.
+Ce code illustre l’utilisation de **Room** pour stocker et afficher des notes. L’entité (_entity_) `Note` représente une ligne dans la base de données, et l’interface `NoteDao` définit les opérations possibles, notamment l’insertion et la récupération des notes. La récupération est faite via un `Flow`, ce qui permet à l’interface Compose de réagir automatiquement aux changements dans la base de données. La base de données est créée une seule fois dans `MainActivity` grâce à `Room.databaseBuilder`, puis le DAO est transmis à la fonction `NotesApp`. Dans l’interface, l’utilisateur peut saisir un texte, l’insérer dans la base, et la liste des notes se met immédiatement à jour grâce à la collecte du `Flow` fourni par Room.
 
 ### Documentation
-À venir.
+* https://developer.android.com/training/data-storage/room
+* https://developer.android.com/kotlin/flow
