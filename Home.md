@@ -28,6 +28,7 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 1. [ProtoDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/ProtoDataStore)
 1. [Retrofit](https://github.com/miel-uqac/InformatiqueMobile/wiki/Retrofit) - NOUVEAU!
 1. [Retrofit (avec ViewModel)](https://github.com/miel-uqac/InformatiqueMobile/wiki/Retrofit-(avec-ViewModel)) - NOUVEAU!
+1. [Room](https://github.com/miel-uqac/InformatiqueMobile/wiki/Room)) - NOUVEAU!
 1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
 
 ## Divers
