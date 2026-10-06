@@ -12,6 +12,11 @@ implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
 implementation("androidx.navigation:navigation-compose:2.10.2")
 ```
 
+_AndroidManifest.xml_
+```
+<uses-permission android:name="android.permission.INTERNET" />
+```
+
 _MainActivity.kt_
 ```kotlin
 class MainActivity : ComponentActivity() {
@@ -56,6 +61,256 @@ fun App() {
                     }
                 }
             )
+        }
+    }
+}
+```
+
+_AuthViewModel.kt_
+```kotlin
+data class AuthState(
+    val email: String = "",
+    val password: String = "",
+    val isLoading: Boolean = false,
+    val message: String? = null
+)
+
+class AuthViewModel(
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance()
+) : ViewModel() {
+
+    var state by mutableStateOf(AuthState())
+        private set
+
+    fun onEmailChange(value: String) {
+        state = state.copy(email = value)
+    }
+
+    fun onPasswordChange(value: String) {
+        state = state.copy(password = value)
+    }
+
+    fun login(onSuccess: () -> Unit) {
+        if (state.isLoading) return
+        state = state.copy(isLoading = true, message = null)
+        auth.signInWithEmailAndPassword(state.email.trim(), state.password.trim())
+            .addOnSuccessListener { result ->
+                val user = result.user ?: return@addOnSuccessListener
+                user.reload()
+                    .addOnSuccessListener {
+                        if (user.isEmailVerified) {
+                            state = state.copy(isLoading = false)
+                            onSuccess()
+                        } else {
+                            state = state.copy(
+                                isLoading = false,
+                                message = "Vérifiez votre boîte de courriels avant de vous connecter."
+                            )
+                        }
+                    }
+                    .addOnFailureListener { e ->
+                        state = state.copy(isLoading = false, message = e.message)
+                    }
+            }
+            .addOnFailureListener { e ->
+                state = state.copy(isLoading = false, message = e.message)
+            }
+    }
+
+    fun signUp() {
+        if (state.isLoading) return
+        state = state.copy(isLoading = true, message = null)
+        auth.createUserWithEmailAndPassword(state.email.trim(), state.password.trim())
+            .addOnSuccessListener { result ->
+                result.user?.sendEmailVerification()
+                state = state.copy(
+                    isLoading = false,
+                    message = "Courriel de vérification envoyé !"
+                )
+            }
+            .addOnFailureListener { e ->
+                state = state.copy(isLoading = false, message = e.message)
+            }
+    }
+}
+```
+
+_LoginScreen.kt_
+```kotlin
+@Composable
+fun LoginScreen(
+    viewModel: AuthViewModel = viewModel(),
+    onLoggedIn: () -> Unit = {}
+) {
+    val state = viewModel.state
+    val context = LocalContext.current
+
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            Toast.makeText(context, it, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    Column(
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        OutlinedTextField(
+            value = state.email,
+            onValueChange = viewModel::onEmailChange,
+            label = { Text("Courriel") }
+        )
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = state.password,
+            onValueChange = viewModel::onPasswordChange,
+            label = { Text("Mot de passe") }
+        )
+        Spacer(Modifier.height(16.dp))
+
+        Button(
+            onClick = { viewModel.login(onLoggedIn) },
+            enabled = !state.isLoading
+        ) {
+            if (state.isLoading) CircularProgressIndicator(Modifier.size(18.dp))
+            else Text("Se connecter")
+        }
+
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedButton(
+            onClick = { viewModel.signUp() },
+            enabled = !state.isLoading
+        ) {
+            Text("Créer un compte")
+        }
+    }
+}
+```
+
+_ChatViewModel_
+```kotlin
+data class Message(
+    val text: String = "",
+    val email: String = "",
+    val timestamp: Long = 0L
+)
+
+class ChatViewModel(
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
+) : ViewModel() {
+
+    var messages by mutableStateOf(listOf<Message>())
+        private set
+    var input by mutableStateOf("")
+
+    init {
+        db.collection("messages")
+            .orderBy("timestamp", Query.Direction.ASCENDING)
+            .limitToLast(32)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) { return@addSnapshotListener }
+                messages = snapshot?.documents?.map {
+                    Message(
+                        text = it.getString("text") ?: "",
+                        email = it.getString("email") ?: "",
+                        timestamp = it.getLong("timestamp") ?: 0L
+                    )
+                } ?: emptyList()
+            }
+    }
+
+    fun onInputChange(value: String) {
+        input = value
+    }
+
+    fun send() {
+        val text = input.trim()
+        if (text.isEmpty()) return
+        val email = FirebaseAuth.getInstance().currentUser?.email ?: "inconnu"
+        db.collection("messages").add(
+            mapOf(
+                "text" to text,
+                "email" to email,
+                "timestamp" to System.currentTimeMillis()
+            )
+        )
+        input = ""
+    }
+}
+```
+
+_ChatScreen.kt_
+```
+@Composable
+fun ChatScreen(
+    viewModel: ChatViewModel = viewModel(),
+    onLogout: () -> Unit = {}
+) {
+    val listState = rememberLazyListState()
+
+    // Défilement automatique vers le dernier message
+    LaunchedEffect(viewModel.messages.size) {
+        if (viewModel.messages.isNotEmpty()) {
+            listState.animateScrollToItem(viewModel.messages.size - 1)
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .imePadding()   // remonte le champ au-dessus du clavier
+            .padding(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "Conversation",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f)
+            )
+            OutlinedButton(onClick = onLogout) { Text("Déconnexion") }
+        }
+        Spacer(Modifier.height(8.dp))
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(viewModel.messages) { message ->
+                Column {
+                    Text(
+                        message.email,
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(message.text)
+                    Text(
+                        SimpleDateFormat("HH:mm", Locale.getDefault())
+                            .format(Date(message.timestamp)),
+                        fontSize = 10.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            OutlinedTextField(
+                value = viewModel.input,
+                onValueChange = viewModel::onInputChange,
+                modifier = Modifier.weight(1f),
+                placeholder = { Text("Votre message...") }
+            )
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = viewModel::send) { Text("Envoyer") }
         }
     }
 }
