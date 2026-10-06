@@ -2,14 +2,27 @@
 TODO
 
 ### Exemple
+_build.gradle.kts (Project)_
+```kotlin
+id("com.google.gms.google-services") version "4.5.0" apply false
+id("com.google.devtools.ksp") version "2.0.21-1.0.27" apply false
+```
+
 _build.gradle.kts (Module)_
 ```kotlin
-implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
-implementation("com.google.firebase:firebase-auth")
-implementation("com.google.firebase:firebase-firestore")
+plugins {
+    id("com.google.gms.google-services")
+    id("com.google.devtools.ksp")
+}
 
-implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
-implementation("androidx.navigation:navigation-compose:2.10.2")
+dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
+    implementation("androidx.navigation:navigation-compose:2.10.2")
+}
 ```
 
 _AndroidManifest.xml_
