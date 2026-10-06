@@ -329,6 +329,28 @@ fun ChatScreen(
 }
 ```
 
+_Firestore Rules
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /messages/{message} {
+      allow read: if request.auth != null
+                  && request.auth.token.email_verified == true;
+
+      allow create: if request.auth != null
+                    && request.auth.token.email_verified == true
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.text is string
+                    && request.resource.data.text.size() > 0
+                    && request.resource.data.text.size() <= 2000;
+
+      allow update, delete: if false;
+    }
+  }
+}
+```
+
 ### Explication
 TODO
 
