@@ -26,12 +26,13 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 1. [PhotoPicker](https://github.com/miel-uqac/InformatiqueMobile/wiki/PhotoPicker)
 1. [PreferencesDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/PreferencesDataStore)
 1. [ProtoDataStore](https://github.com/miel-uqac/InformatiqueMobile/wiki/ProtoDataStore)
-1. [Retrofit](https://github.com/miel-uqac/InformatiqueMobile/wiki/Retrofit) - NOUVEAU!
-1. [Retrofit (avec ViewModel)](https://github.com/miel-uqac/InformatiqueMobile/wiki/Retrofit-(avec-ViewModel)) - NOUVEAU!
-1. [Room](https://github.com/miel-uqac/InformatiqueMobile/wiki/Room) - NOUVEAU!
+1. [Retrofit](https://github.com/miel-uqac/InformatiqueMobile/wiki/Retrofit)
+1. [Retrofit (avec ViewModel)](https://github.com/miel-uqac/InformatiqueMobile/wiki/Retrofit-(avec-ViewModel))
+1. [Room](https://github.com/miel-uqac/InformatiqueMobile/wiki/Room)
 1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
 
 ## Divers
 1. [Location](https://github.com/miel-uqac/InformatiqueMobile/wiki/Location)
 1. [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
 1. [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
+1. [Messagerie](https://github.com/miel-uqac/InformatiqueMobile/wiki/Firebase-Firestore-Authentication) (Firebase - Firestore et Authentication) - NOUVEAU!
