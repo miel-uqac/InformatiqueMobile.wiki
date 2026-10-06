@@ -33,6 +33,6 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 
 ## Divers
 1. [Location](https://github.com/miel-uqac/InformatiqueMobile/wiki/Location)
+1. [Messagerie](https://github.com/miel-uqac/InformatiqueMobile/wiki/Messagerie) (Firebase - Firestore et Authentication) - NOUVEAU!
 1. [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
 1. [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
-1. [Messagerie](https://github.com/miel-uqac/InformatiqueMobile/wiki/Firebase-Firestore-Authentication) (Firebase - Firestore et Authentication) - NOUVEAU!
