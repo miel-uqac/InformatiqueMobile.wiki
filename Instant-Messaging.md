@@ -255,7 +255,7 @@ class ChatViewModel(
 ```
 
 _ChatScreen.kt_
-```
+```kotlin
 @Composable
 fun ChatScreen(
     viewModel: ChatViewModel = viewModel(),
