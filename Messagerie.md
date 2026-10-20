@@ -26,7 +26,7 @@ dependencies {
 ```
 
 _AndroidManifest.xml_
-```
+```xml
 <uses-permission android:name="android.permission.INTERNET" />
 ```
 
