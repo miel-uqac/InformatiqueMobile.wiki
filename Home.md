@@ -32,7 +32,8 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 1. [Screenshot](https://github.com/miel-uqac/InformatiqueMobile/wiki/Screenshot)
 
 ## Divers
+1. [Alarm](https://github.com/miel-uqac/InformatiqueMobile/wiki/Alarm) - NOUVEAU!
 1. [Location](https://github.com/miel-uqac/InformatiqueMobile/wiki/Location)
-1. [Messagerie](https://github.com/miel-uqac/InformatiqueMobile/wiki/Messagerie) (Firebase - Firestore et Authentication) - NOUVEAU!
+1. [Instant Messaging](https://github.com/miel-uqac/InformatiqueMobile/wiki/Instant-Messaging) (Firebase - Firestore et Authentication) - NOUVEAU!
 1. [MusicToggleSettings](https://github.com/miel-uqac/InformatiqueMobile/wiki/MusicToggleSettings)
 1. [SoundButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/SoundButton)
