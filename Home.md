@@ -9,6 +9,7 @@ Vous trouverez ici un ensemble de guides rapides pour implémenter diverses fonc
 1. [DropDownButton](https://github.com/miel-uqac/InformatiqueMobile/wiki/DropDownButton)
 1. [FixedSizeButtonsColumn](https://github.com/miel-uqac/InformatiqueMobile/wiki/FixedSizeButtonsColumn)
 1. [MovingSquare](https://github.com/miel-uqac/InformatiqueMobile/wiki/MovingSquare)
+1. [Navigation](https://github.com/miel-uqac/InformatiqueMobile/wiki/Navigation) - NOUVEAU!
 1. [NightMode](https://github.com/miel-uqac/InformatiqueMobile/wiki/NightMode)
 1. [TouchPointer](https://github.com/miel-uqac/InformatiqueMobile/wiki/TouchPointer)
 
