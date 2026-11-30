@@ -130,7 +130,7 @@ fun TroisiemeScreen(onBack: () -> Unit) {
 ```
 
 ### Explication
-TODO
+Ce programme utilise **Navigation Compose** pour gérer la navigation entre trois écrans (_destinations_) à l'aide d'un `NavController`, qui contrôle les déplacements, et d'un `NavHost`, qui héberge les différents écrans déclarés avec `composable()`. La navigation s'effectue avec `navigate()` pour passer à un autre écran et `popBackStack()` pour revenir à l'écran précédent.
 
 ### Documentation
 * https://developer.android.com/guide/navigation
